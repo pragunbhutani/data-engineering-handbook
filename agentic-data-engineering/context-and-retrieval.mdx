@@ -1,0 +1,42 @@
+---
+title: "Context, Retrieval, and Semantic Models"
+---
+
+An agent cannot infer your company’s definition of revenue from column names alone. Treat the information it needs as a maintained data product: owned, versioned, access-controlled, and testable.
+
+## Build a context contract
+
+For each dataset, expose its grain, primary key, freshness expectation, owner, sensitivity, join relationships, and known limitations. For each metric, expose the expression, allowed dimensions, timezone, currency, inclusion rules, and effective date. Include small synthetic examples instead of production customer records.
+
+For example, a revenue definition should say whether cancelled orders, refunds, tax, and shipping are included. A semantic layer makes these definitions reusable across dashboards and agent tools; it does not make a poorly chosen definition correct.
+
+## Retrieval is a pipeline
+
+A retrieval-augmented generation (RAG) system looks up relevant source material before generating an answer. A practical document pipeline has these stages:
+
+1. Ingest approved documents with stable source IDs and access metadata.
+2. Parse text while preserving section titles and source locations.
+3. Split into meaningful chunks; record the parser and chunking versions.
+4. Create embeddings when semantic retrieval is useful, retaining the embedding model and version.
+5. Retrieve within the caller’s permissions, optionally combining keyword and vector retrieval.
+6. Return evidence with source location and freshness so the answer can be checked.
+
+An embedding index is a derived serving artifact. Keep the original content and enough version information to rebuild it. Model or chunking changes require re-indexing and regression evaluation; mixing incompatible embeddings in one vector space can invalidate similarity results.
+
+## Respect permissions throughout
+
+Filter candidates by tenant and access policy before exposing them to the model. Carry permissions through chunks, caches, reranking, and answer storage. A shared cache keyed only by question can leak one tenant’s answer to another. Include identity and policy context or avoid cross-user caching.
+
+Propagate deletions and revocations to the index and derived stores. Record which source versions contributed to an answer so that stale or revoked evidence can be investigated.
+
+## Structured questions need structured tools
+
+For “What was net revenue last week?”, prefer a governed metric query to embedding a table dump. For “Why did our refund definition change?”, retrieve the decision document. Many useful systems need both, with source references attached to each claim.
+
+## Test the retrieval stage separately
+
+Create questions with known relevant documents, including synonyms, exact identifiers, and questions with no available answer. Measure whether the required evidence appears within the returned results, whether forbidden content stays excluded, and whether answers cite evidence that actually supports them.
+
+## Exercise
+
+Write a one-page contract for `net_revenue`. Include a worked order with a partial refund and show the expected value. Use that example as a regression case for both dashboards and agent answers.

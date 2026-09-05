@@ -1,0 +1,36 @@
+---
+title: "Batch, Streaming, and Change Data Capture"
+---
+
+Freshness is a product requirement. A daily finance report and a fraud decision have different latency needs. Define when data must be usable at the destination before selecting an ingestion mechanism.
+
+## Choose a transport
+
+| Approach | Useful for | Main operational concern |
+| --- | --- | --- |
+| Scheduled batch | Periodic extracts and reports | Missed windows and large reprocessing jobs |
+| Incremental polling | APIs with change timestamps | Late updates, pagination, and deleted records |
+| Change data capture (CDC) | Replicating database changes | Initial snapshot coordination, log retention, schema changes |
+| Event streaming | Event-driven processing | Ordering, duplicates, state, and late arrival |
+
+CDC captures changes in database state. Product events capture business actions. An order row update does not necessarily explain which action caused it, so these sources are complementary.
+
+## Make ingestion replayable
+
+Attach a source identifier, stable record or event key, extraction time, and source change position where available. Land enough immutable input to reproduce transformations within the retention policy. Advance checkpoints only after the destination write is durably recorded.
+
+Assume a record can arrive more than once. Use an idempotent merge or deduplication strategy appropriate to the source. “Exactly once” must be evaluated across the complete path, including the destination and any external side effects.
+
+## Handle time explicitly
+
+Event time records when the business action happened; processing time records when the system handled it. Late events can change a previously reported period. Decide how long results remain provisional and how older corrections are applied.
+
+For timestamp-based polling, use an overlap window and deduplicate by key and version. An overlap alone does not guarantee capture of every delayed update. Confirm the source’s update semantics and maintain a periodic reconciliation strategy.
+
+## Plan for deletes and schema changes
+
+Decide whether a source deletion means deleting, tombstoning, or preserving history in the destination. Treat added nullable fields differently from a removed key or changed type. Quarantine incompatible data with an alert and replay path; silently dropping it can make downstream metrics look healthy while becoming wrong.
+
+## Exercise
+
+Replay one day of orders twice. Confirm identical row counts and totals. Then inject an out-of-order update and a deletion. Check both current-state tables and historical reporting against the documented policy.

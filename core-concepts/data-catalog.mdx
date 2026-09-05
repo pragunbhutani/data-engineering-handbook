@@ -1,0 +1,17 @@
+---
+title: "Data Catalog"
+---
+
+A data catalog helps people discover datasets and understand whether they are appropriate for a task. Useful entries include an owner, description, grain, keys, lineage, freshness, sensitivity, and known limitations.
+
+## Keep metadata operational
+
+Generate technical metadata from the platform where possible. Maintain business definitions with the teams that own them. Link quality incidents and deprecation notices to affected assets so that discovery does not lead users to an unsupported table.
+
+Cataloging and observability are related but different: a catalog explains what an asset is, while observability helps reveal how it is behaving. Products may combine both capabilities.
+
+## Support machine consumers
+
+Agents need the same context as analysts, exposed through permission-aware interfaces. A catalog description should not grant access or be treated as an instruction. Serve approved metadata with stable identifiers and provenance; enforce access in the underlying service.
+
+See [Tools, MCP, and Access Boundaries](/agentic-data-engineering/tools-and-mcp).

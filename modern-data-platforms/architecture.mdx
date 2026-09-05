@@ -1,0 +1,35 @@
+---
+title: "Warehouses, Lakehouses, and Open Tables"
+---
+
+A warehouse provides an analytical database experience with managed storage and query execution. A lake stores files, commonly in object storage. A lakehouse adds table management and analytical capabilities around those files. Products overlap; evaluate the actual behavior rather than treating these labels as strict categories.
+
+## Start with the workload
+
+| Requirement | Questions to resolve |
+| --- | --- |
+| BI and reporting | Can analysts query governed tables with predictable latency? |
+| Large file processing | Can jobs read and write efficiently without expensive copies? |
+| Near-real-time serving | What is the required end-to-end freshness and concurrency? |
+| Multiple engines | Do engines share compatible table, catalog, and authorization semantics? |
+| Small team | Who owns upgrades, compaction, recovery, and incidents? |
+
+A managed warehouse is often a reasonable starting point for a small analytics team. Introduce more components when measured workload constraints justify the operational cost.
+
+## File formats and table formats are different
+
+Parquet is a columnar file format. A table format coordinates metadata and changes across files. Apache Iceberg, for example, supports schema and partition evolution; engine support must still be checked for the operations you need. See the [Iceberg evolution documentation](https://iceberg.apache.org/docs/latest/evolution/).
+
+An open table format does not automatically make a platform portable. Catalog integration, SQL behavior, access policies, write compatibility, and operational tooling also matter.
+
+## Plan for maintenance
+
+Many small files increase planning and read overhead. Rewrites, compaction, and retention policies are part of operating file-backed tables. Snapshot retention provides recovery options but consumes storage; expiring snapshots can remove recovery history. Test restoration before relying on it.
+
+## A Jaffle Shop decision
+
+If daily order reporting fits the existing warehouse, keep it there. If a separate workload processes large document collections for retrieval, store source documents in object storage and build a derived serving index. Join their metadata to governed warehouse tables using stable IDs instead of copying every dataset into every system.
+
+## Decision record
+
+Document the expected volume, freshness target, query shape, ownership, monthly cost estimate, and migration exit plan. Revisit the choice when measured constraints change, not whenever a new architecture name appears.

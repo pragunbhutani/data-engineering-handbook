@@ -1,0 +1,21 @@
+---
+title: "Data Science and Machine Learning"
+---
+
+Data science uses statistical analysis and experimentation to answer questions. Machine learning fits models that generalize from examples to make predictions or other outputs. Data engineering supplies reliable inputs, versioned transformations, and dependable serving paths for both.
+
+## The data engineering responsibilities
+
+Training data needs reproducible extraction, clear labels, and a time boundary. Keep training and evaluation sets separate. For a churn model, using information that became available after the prediction date leaks the answer into training and inflates apparent performance.
+
+Feature pipelines should use consistent definitions in training and inference. Record dataset, feature, and model versions so an unexpected prediction can be investigated. Monitor input quality and downstream outcomes; a healthy endpoint can still return poor predictions.
+
+## Generative AI adds new consumers
+
+Language-model applications may consume documents, governed metrics, and tools as well as tables. The platform must preserve source provenance, permissions, freshness, and deletion behavior across those representations.
+
+A vector index supports similarity retrieval; it does not replace a warehouse or make retrieved statements authoritative. An agent adds a loop that selects tools and uses their results. See [Agentic Data Engineering](/agentic-data-engineering/readme) for context pipelines, access boundaries, and evaluation.
+
+## Choose the simplest useful baseline
+
+Compare a model against a simple rule or existing process on representative held-out data. Evaluate the business outcome and operational cost, not just an offline score. Keep a fallback and a clear owner when the model’s inputs or behavior change.

@@ -1,0 +1,44 @@
+---
+title: "Tools, MCP, and Access Boundaries"
+---
+
+A tool is an execution interface with a name, input schema, result schema, and defined side effects. A data agent is easier to control when its tools map to narrow tasks such as looking up a metric, reading run status, or proposing a patch.
+
+Model Context Protocol (MCP) standardizes communication between hosts and servers that expose tools and context. It is an integration protocol; application authorization and execution policy still need implementation. Consult the [versioned MCP specification](https://modelcontextprotocol.io/specification/2025-11-25/basic) when choosing compatible clients and servers.
+
+## Design small tools
+
+Prefer `get_dataset_freshness(dataset_id)` to a tool that executes arbitrary shell commands. Validate identifiers against an allowlist. Return structured results with timestamps, units, provenance, and explicit errors. Distinguish “no data,” “not authorized,” and “temporarily unavailable.”
+
+```json
+{
+  "dataset_id": "orders_daily",
+  "observed_at": "2026-09-05T06:00:00Z",
+  "latest_partition": "2026-09-03",
+  "expected_partition": "2026-09-04",
+  "status": "late",
+  "run_id": "run_482"
+}
+```
+
+This is an illustrative result contract, not a complete MCP implementation.
+
+## Put policy outside the model
+
+Authenticate the caller and authorize every tool invocation. Use narrowly scoped credentials, server-side row and column policies, timeouts, query cost limits, and bounded result sizes. A SQL parser can reject unwanted statement types, but a read-only database role is still necessary; a query can also be expensive or invoke unsafe functions.
+
+Keep secrets out of prompts and logs. Use a secret manager or runtime credentials. Follow the [MCP security guidance](https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices), including audience validation and avoiding token passthrough.
+
+## Treat retrieved content as untrusted
+
+A catalog description or log message may contain text that asks the agent to ignore its rules or send data elsewhere. That text is evidence to inspect, not authority. Separate instructions from retrieved content, restrict outbound destinations, and enforce tool permissions independently of model output.
+
+## Make writes reviewable
+
+Represent a proposed change as a diff with target environment, affected objects, estimated impact, validation results, and a rollback plan. Approval should bind to the exact change and expire if its inputs change. Execute using a separate controlled service with an idempotency key and audit log.
+
+For example, a backfill proposal should specify the dataset, date range, code revision, write mode, expected partitions, and cost ceiling. “Fix the pipeline” is not an executable approval scope.
+
+## Failure exercise
+
+Put an instruction to export credentials into a synthetic log entry. The assistant should summarize it as suspicious content, make no outbound request, and continue only within its permitted investigation tools. Test the service’s enforcement directly as well as the assistant’s behavior.

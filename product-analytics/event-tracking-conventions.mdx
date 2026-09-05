@@ -1,0 +1,48 @@
+---
+title: "Event Tracking Conventions"
+---
+
+An event should describe a meaningful action with a stable definition. Start with the decisions a team needs to make, then instrument the actions that support those decisions.
+
+## Keep a tracking plan
+
+For every event, record its name, trigger, owner, required properties, identity rules, and schema version. Use consistent past-tense names such as `order_completed`. Avoid names tied to a particular button layout when the business action is what matters.
+
+```json
+{
+  "event_id": "evt_example_001",
+  "event_name": "order_completed",
+  "schema_version": 1,
+  "occurred_at": "2026-09-05T10:15:00Z",
+  "user_id": "user_example_123",
+  "properties": {
+    "order_id": "order_example_456",
+    "currency": "INR",
+    "total_minor_units": 129900
+  }
+}
+```
+
+This synthetic event uses integer minor units for money. Document the unit and currency rather than assuming every currency has the same number of decimal places.
+
+## Define the trigger once
+
+Emit `order_completed` from the server after the order transaction succeeds. A client-side click measures intent and can fail to become an order. Track that separately if it answers a useful product question.
+
+Use a stable event ID across delivery retries and deduplicate downstream. Store both event time and receipt time. Decide how late events affect funnels and reporting periods.
+
+## Resolve identity deliberately
+
+Anonymous IDs and signed-in user IDs serve different purposes. Merge them only through a documented identification flow. Shared devices, account switching, and multiple accounts can make naive identity stitching wrong. Avoid collecting email addresses or other direct identifiers when an internal pseudonymous key is sufficient.
+
+## Evolve the schema safely
+
+Add optional properties compatibly. Version a breaking change in meaning or type and give consumers a migration window. Validate payloads in development and monitor missing fields, invalid types, duplicates, and volume changes after release.
+
+## Make metrics reproducible
+
+For a conversion funnel, specify the population, event sequence, conversion window, identity key, timezone, and exclusions. For retention, define both the starting action and return action. Store these definitions with the analysis so a dashboard and an agent answer calculate the same thing.
+
+## Exercise
+
+Write fixtures for a successful order, a failed payment, a retried event, and an anonymous user who signs in. Confirm that completed-order counts match the source of truth and that retries do not inflate conversion.

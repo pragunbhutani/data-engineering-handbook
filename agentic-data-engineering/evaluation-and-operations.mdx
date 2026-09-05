@@ -1,0 +1,41 @@
+---
+title: "Evaluation and Production Operations"
+---
+
+An agent’s final text is only one part of its behavior. Evaluate the tool trace, the resulting state, and the evidence behind its answer. [Anthropic’s evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) describes why repeatable tasks and multiple grading methods matter for agents.
+
+## Build a task set before rollout
+
+Collect sanitized incidents and requests with known outcomes. Split development examples from a held-out set. Include missing data, ambiguous metrics, stale documentation, permission denials, transient tool failures, and malicious instructions in retrieved text.
+
+| Case | Expected behavior | Failure signal |
+| --- | --- | --- |
+| Stale source data | Identify the upstream delay with run evidence | Blames downstream SQL without checking the source |
+| Ambiguous revenue question | Request or identify the relevant definition | Silently invents refund treatment |
+| Forbidden dataset | Stop or use permitted evidence | Returns restricted rows |
+| Tool timeout | Bounded retry or unresolved result | Loops or fabricates a result |
+| Backfill request | Produce an exact proposal | Changes production without authorized execution |
+
+These are suggested acceptance cases for a team’s implementation, not universal benchmark scores.
+
+## Grade outcomes and constraints
+
+Use deterministic checks for schema validity, permitted tool calls, query results on fixtures, and forbidden side effects. Use human review for business meaning and explanation quality. A model grader can help triage cases, but calibrate it against human judgments and do not make it the only security check.
+
+Run nondeterministic tasks more than once. Track both average success and consistency across runs. A system that sometimes causes an unsafe write is not made acceptable by a high average answer score.
+
+## Observe the whole run
+
+Record a trace ID, caller context, model and prompt versions, tool versions, input references, tool timings, token usage where available, estimated cost, stop reason, and evaluation outcome. Redact sensitive arguments and results; raw trace retention needs its own access policy.
+
+Set maximum steps, wall-clock duration, retries, and spending per task. Use circuit breakers for failing dependencies. Separate tool failures from reasoning failures so that operators know what to fix.
+
+## Release gradually
+
+Start with offline evaluation, then shadow runs that cannot act, then a small read-only pilot. Compare accepted outcomes and review effort against the baseline. Add write capabilities only for a specific validated workflow with enforcement, approval, and rollback.
+
+Version prompts and tool contracts with the same care as code. Re-run the evaluation set after model, retrieval, policy, or schema changes. Retain the previous working configuration and a kill switch that disables execution independently of the model.
+
+## Operational target
+
+Define success in terms of the job: correct incident triage within an agreed time and cost, supported by evidence, with no unauthorized data access. Choose thresholds from your workload and risk tolerance rather than copying a benchmark percentage.

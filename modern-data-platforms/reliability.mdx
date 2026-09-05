@@ -1,0 +1,37 @@
+---
+title: "Orchestration, Quality, and Recovery"
+---
+
+A green scheduler run only proves that its tasks completed. A useful data product also needs correct, complete, timely output at the promised grain.
+
+## Define an operational contract
+
+For each important dataset, name an owner and state its freshness target, expected coverage, key constraints, and consumer impact. Page someone for actionable breaches; route nonurgent trends to a review queue.
+
+Test several layers: schema and types at ingestion; uniqueness and referential integrity in models; business invariants in marts; and reconciliation against source totals. Use fixed fixtures for edge cases and production checks for properties that only real data can reveal.
+
+## Orchestrate by dependencies
+
+Schedule a transformation after the relevant input partition is available, rather than assuming a fixed delay is enough. Record input partitions and code versions. Limit concurrency to avoid overwhelming a source or warehouse.
+
+Retry transient errors with bounded backoff. Fail quickly on invalid credentials, incompatible schemas, or deterministic test failures until the underlying cause changes. Preserve the original error and run identity.
+
+## Design a safe backfill
+
+1. Select the exact interval, model revision, and input versions.
+2. Estimate the read volume and write impact.
+3. Build into isolated output or replace a bounded partition atomically where supported.
+4. Reconcile counts, totals, and key constraints.
+5. Publish only after validation and retain a rollback path.
+
+Do not let a backfill race the normal schedule over the same partitions. Use locking, partition ownership, or an execution policy that prevents conflicting writes.
+
+## Handle incidents with evidence
+
+Start with what consumers observe. Check source freshness, ingestion, transformation, and serving in dependency order. Record the affected interval and downstream consumers. After recovery, reconcile the repaired output and record the cause and prevention work.
+
+The [incident assistant example](/agentic-data-engineering/incident-assistant) applies this same runbook to a bounded agent. Automating the investigation does not remove the need for clear ownership.
+
+## Exercise
+
+Delete a development output partition and recover it from retained input. Measure recovery time and verify that rerunning the recovery is safe. A backup without a tested restore procedure is an unproven recovery plan.

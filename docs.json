@@ -1,0 +1,283 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "Data Engineering Handbook",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Core concepts",
+        "pages": [
+          "core-concepts/readme",
+          "core-concepts/data-platform",
+          "core-concepts/data-warehouse",
+          "core-concepts/etl-elt-reverse-etl",
+          "core-concepts/product-analytics",
+          "core-concepts/business-intelligence",
+          "core-concepts/data-science-and-ml",
+          "core-concepts/data-catalog"
+        ]
+      },
+      {
+        "group": "Good conventions",
+        "pages": [
+          "good-conventions/readme",
+          "good-conventions/warehouse-layers",
+          "good-conventions/table-names",
+          "good-conventions/column-names"
+        ]
+      },
+      {
+        "group": "Modeling with dbt",
+        "pages": [
+          "dbt-modeling-example/readme",
+          "dbt-modeling-example/1-source-data",
+          "dbt-modeling-example/2-staging-layer",
+          "dbt-modeling-example/3-snapshots",
+          "dbt-modeling-example/4-dimension-tables",
+          "dbt-modeling-example/5-fact-tables",
+          "dbt-modeling-example/6-conclusion"
+        ]
+      },
+      {
+        "group": "Modern data platforms",
+        "pages": [
+          "modern-data-platforms/readme",
+          "modern-data-platforms/architecture",
+          "modern-data-platforms/ingestion",
+          "modern-data-platforms/reliability",
+          "modern-data-platforms/governance"
+        ]
+      },
+      {
+        "group": "Product analytics",
+        "pages": [
+          "product-analytics/readme",
+          "product-analytics/event-tracking-conventions"
+        ]
+      },
+      {
+        "group": "Agentic data engineering",
+        "pages": [
+          "agentic-data-engineering/readme",
+          "agentic-data-engineering/workflows-and-agents",
+          "agentic-data-engineering/context-and-retrieval",
+          "agentic-data-engineering/tools-and-mcp",
+          "agentic-data-engineering/evaluation-and-operations",
+          "agentic-data-engineering/incident-assistant"
+        ]
+      },
+      {
+        "group": "Startup data story",
+        "pages": [
+          "startup-data-story/readme",
+          "startup-data-story/1-mvp-and-pre-seed",
+          "startup-data-story/2-seed",
+          "startup-data-story/3-series-a",
+          "startup-data-story/4-series-b",
+          "startup-data-story/5-series-c-plus"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/pragunbhutani/data-engineering-handbook"
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/core-concepts",
+      "destination": "/core-concepts/readme"
+    },
+    {
+      "source": "/core-concepts/readme.md",
+      "destination": "/core-concepts/readme"
+    },
+    {
+      "source": "/core-concepts/data-platform.md",
+      "destination": "/core-concepts/data-platform"
+    },
+    {
+      "source": "/core-concepts/data-warehouse.md",
+      "destination": "/core-concepts/data-warehouse"
+    },
+    {
+      "source": "/core-concepts/etl-elt-reverse-etl.md",
+      "destination": "/core-concepts/etl-elt-reverse-etl"
+    },
+    {
+      "source": "/core-concepts/product-analytics.md",
+      "destination": "/core-concepts/product-analytics"
+    },
+    {
+      "source": "/core-concepts/business-intelligence.md",
+      "destination": "/core-concepts/business-intelligence"
+    },
+    {
+      "source": "/core-concepts/data-science-and-ml.md",
+      "destination": "/core-concepts/data-science-and-ml"
+    },
+    {
+      "source": "/core-concepts/data-catalog.md",
+      "destination": "/core-concepts/data-catalog"
+    },
+    {
+      "source": "/good-conventions",
+      "destination": "/good-conventions/readme"
+    },
+    {
+      "source": "/good-conventions/readme.md",
+      "destination": "/good-conventions/readme"
+    },
+    {
+      "source": "/good-conventions/warehouse-layers.md",
+      "destination": "/good-conventions/warehouse-layers"
+    },
+    {
+      "source": "/good-conventions/table-names.md",
+      "destination": "/good-conventions/table-names"
+    },
+    {
+      "source": "/good-conventions/column-names.md",
+      "destination": "/good-conventions/column-names"
+    },
+    {
+      "source": "/dbt-modeling-example",
+      "destination": "/dbt-modeling-example/readme"
+    },
+    {
+      "source": "/dbt-modeling-example/readme.md",
+      "destination": "/dbt-modeling-example/readme"
+    },
+    {
+      "source": "/dbt-modeling-example/1-source-data.md",
+      "destination": "/dbt-modeling-example/1-source-data"
+    },
+    {
+      "source": "/dbt-modeling-example/2-staging-layer.md",
+      "destination": "/dbt-modeling-example/2-staging-layer"
+    },
+    {
+      "source": "/dbt-modeling-example/3-snapshots.md",
+      "destination": "/dbt-modeling-example/3-snapshots"
+    },
+    {
+      "source": "/dbt-modeling-example/4-dimension-tables.md",
+      "destination": "/dbt-modeling-example/4-dimension-tables"
+    },
+    {
+      "source": "/dbt-modeling-example/5-fact-tables.md",
+      "destination": "/dbt-modeling-example/5-fact-tables"
+    },
+    {
+      "source": "/dbt-modeling-example/6-conclusion.md",
+      "destination": "/dbt-modeling-example/6-conclusion"
+    },
+    {
+      "source": "/modern-data-platforms",
+      "destination": "/modern-data-platforms/readme"
+    },
+    {
+      "source": "/modern-data-platforms/readme.md",
+      "destination": "/modern-data-platforms/readme"
+    },
+    {
+      "source": "/modern-data-platforms/architecture.md",
+      "destination": "/modern-data-platforms/architecture"
+    },
+    {
+      "source": "/modern-data-platforms/ingestion.md",
+      "destination": "/modern-data-platforms/ingestion"
+    },
+    {
+      "source": "/modern-data-platforms/reliability.md",
+      "destination": "/modern-data-platforms/reliability"
+    },
+    {
+      "source": "/modern-data-platforms/governance.md",
+      "destination": "/modern-data-platforms/governance"
+    },
+    {
+      "source": "/product-analytics",
+      "destination": "/product-analytics/readme"
+    },
+    {
+      "source": "/product-analytics/readme.md",
+      "destination": "/product-analytics/readme"
+    },
+    {
+      "source": "/product-analytics/event-tracking-conventions.md",
+      "destination": "/product-analytics/event-tracking-conventions"
+    },
+    {
+      "source": "/agentic-data-engineering",
+      "destination": "/agentic-data-engineering/readme"
+    },
+    {
+      "source": "/agentic-data-engineering/readme.md",
+      "destination": "/agentic-data-engineering/readme"
+    },
+    {
+      "source": "/agentic-data-engineering/workflows-and-agents.md",
+      "destination": "/agentic-data-engineering/workflows-and-agents"
+    },
+    {
+      "source": "/agentic-data-engineering/context-and-retrieval.md",
+      "destination": "/agentic-data-engineering/context-and-retrieval"
+    },
+    {
+      "source": "/agentic-data-engineering/tools-and-mcp.md",
+      "destination": "/agentic-data-engineering/tools-and-mcp"
+    },
+    {
+      "source": "/agentic-data-engineering/evaluation-and-operations.md",
+      "destination": "/agentic-data-engineering/evaluation-and-operations"
+    },
+    {
+      "source": "/agentic-data-engineering/incident-assistant.md",
+      "destination": "/agentic-data-engineering/incident-assistant"
+    },
+    {
+      "source": "/startup-data-story",
+      "destination": "/startup-data-story/readme"
+    },
+    {
+      "source": "/startup-data-story/readme.md",
+      "destination": "/startup-data-story/readme"
+    },
+    {
+      "source": "/startup-data-story/1-mvp-and-pre-seed.md",
+      "destination": "/startup-data-story/1-mvp-and-pre-seed"
+    },
+    {
+      "source": "/startup-data-story/2-seed.md",
+      "destination": "/startup-data-story/2-seed"
+    },
+    {
+      "source": "/startup-data-story/3-series-a.md",
+      "destination": "/startup-data-story/3-series-a"
+    },
+    {
+      "source": "/startup-data-story/4-series-b.md",
+      "destination": "/startup-data-story/4-series-b"
+    },
+    {
+      "source": "/startup-data-story/5-series-c-plus.md",
+      "destination": "/startup-data-story/5-series-c-plus"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+---
+title: "Governance, Security, and Cost"
+---
+
+Governance works when it helps people find and use trusted data while enforcing clear boundaries. Start with ownership and access for the datasets that matter most.
+
+## Establish ownership
+
+Assign each important data product an accountable team, a purpose, a contract, and a support path. Keep lineage close to transformation metadata and document business decisions alongside metric definitions. A catalog full of unowned descriptions becomes stale quickly.
+
+## Enforce access at the serving layer
+
+Use least-privilege roles, separate development and production, and apply row and column restrictions where required. Audit service identities as well as human users. Avoid copying sensitive data into local fixtures, prompts, embeddings, or broadly accessible logs.
+
+Classify data, define retention, and document deletion propagation through raw stores, models, caches, exports, and retrieval indexes. Retention requirements depend on the organization and applicable obligations; implement the policy agreed with the responsible owners.
+
+## Make costs attributable
+
+Tag workloads by team and product. Track storage, query compute, ingestion, egress, orchestration, and AI inference together. Cost per successful data product refresh or accepted agent task is more useful than a single infrastructure bill.
+
+Use partition pruning, bounded queries, incremental processing, sensible retention, and workload limits. Measure query behavior before adding clustering or new infrastructure. A low-cost query that silently returns incomplete data is not an optimization.
+
+## A release checklist
+
+- Named owner and consumer-facing definition.
+- Access policy enforced in the database or service.
+- Quality and freshness checks tied to an operational response.
+- Retention and recovery procedures tested.
+- Cost attribution and execution limits configured.
+- Versioned change with a review and rollback path.
+
+## Exercise
+
+Trace one sensitive customer field from its source through reports and agent context. List every copy and its owner. Verify that a permission change and a deletion request can propagate according to the agreed policy.

@@ -1,0 +1,39 @@
+---
+title: "Workflows, Copilots, and Agents"
+---
+
+An ordinary pipeline follows a graph defined by an engineer. An agent can choose its next action based on what it discovers. That flexibility is valuable when the investigation path varies, but it also makes cost and behavior less predictable. The distinction between fixed workflows and model-directed agents is described in [Anthropic’s architecture guide](https://www.anthropic.com/engineering/building-effective-agents).
+
+## Match autonomy to the task
+
+| Pattern | Who chooses the next step? | Data engineering example |
+| --- | --- | --- |
+| Deterministic workflow | Code | Ingest yesterday’s orders, test, publish |
+| LLM-assisted step | Code, with one model operation | Classify a schema change into a fixed taxonomy |
+| Copilot | A person | Draft a dbt model for an engineer to review |
+| Bounded agent | Model within enforced limits | Inspect logs and lineage to propose an incident cause |
+
+Use a fixed workflow when the rules are known. Consider an agent when the next useful question depends on intermediate evidence. Keep scheduling, retries, access checks, and publication in ordinary code.
+
+## Separate proposals from effects
+
+For a model-generation assistant, a useful flow is: retrieve the contract, draft SQL, compile in an isolated environment, run fixture tests, and present a diff. A passing syntax check does not prove the model has the correct grain or business definition.
+
+The runtime should enforce which actions are possible. Writing “do not modify production” in a prompt is not an access control. Give the assistant a read-only warehouse role and a writable development schema, with publication handled separately.
+
+## Decide whether the pilot is worth keeping
+
+Compare a representative set of tasks against the existing manual or scripted process. Measure correct completion, review time, total latency, and cost per accepted result. Include cases where the right behavior is to ask for missing context or stop.
+
+A useful acceptance criterion for a SQL copilot is not “produces SQL.” It is “produces a reviewed change with the intended grain, passing data checks, and less total engineer time.” Agree the threshold before evaluating.
+
+## Common failure modes
+
+- A broad objective leads to unnecessary tool calls: constrain the task and maximum steps.
+- A correct query answers the wrong metric: retrieve the approved definition and ask about ambiguous terms.
+- A retry repeats a side effect: require an idempotency key and an execution ledger.
+- An agent hides uncertainty: require evidence references and an explicit unresolved state.
+
+## Exercise
+
+Take one manual task from your team’s runbook. List its inputs, allowed tools, success condition, and stop condition. If every branch can already be written as simple rules, implement those rules first.

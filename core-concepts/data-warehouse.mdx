@@ -1,0 +1,23 @@
+---
+title: "Data Warehouse"
+---
+
+A data warehouse is a database designed for analytical queries across many records. It separates reporting workloads from operational transactions and brings data from multiple systems into shared models.
+
+Warehouses can receive scheduled batches or continuously arriving data. Freshness depends on the ingestion and transformation design, not the warehouse label alone.
+
+## Why use one?
+
+Analytical storage and execution help with aggregations, historical analysis, and concurrent reporting. A separate platform also allows independent access policies and workload limits. It does not automatically solve data quality, metric definitions, or ownership.
+
+Examples include Amazon Redshift, Google BigQuery, and Snowflake. Choose based on workload, integration needs, operating effort, and measured cost rather than assuming all analytical systems have identical strengths.
+
+## Warehouse, lake, and lakehouse
+
+A data lake commonly stores files in object storage, including structured tables as well as semi-structured and unstructured data. A lakehouse adds table and query management around those files. Modern systems overlap in capability.
+
+See [Warehouses, Lakehouses, and Open Tables](/modern-data-platforms/architecture) for the architectural tradeoffs and the difference between a file format and a table format.
+
+## Model the business
+
+Declare the grain of each fact table, maintain stable keys, and document historical behavior. A fast query over duplicated order rows still gives the wrong revenue. The [dbt modeling example](/dbt-modeling-example/readme) develops these ideas through staging, snapshots, dimensions, facts, and marts.
