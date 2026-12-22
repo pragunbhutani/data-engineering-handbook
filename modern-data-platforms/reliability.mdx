@@ -21,7 +21,7 @@ Retry transient errors with bounded backoff. Fail quickly on invalid credentials
 1. Select the exact interval, model revision, and input versions.
 2. Estimate the read volume and write impact.
 3. Build into isolated output or replace a bounded partition atomically where supported.
-4. Reconcile counts, totals, and key constraints.
+4. Reconcile counts, totals, and key constraints. If errors can cancel each other out, compare the affected values by key against the same source snapshot used for the backfill.
 5. Publish only after validation and retain a rollback path.
 
 Do not let a backfill race the normal schedule over the same partitions. Use locking, partition ownership, or an execution policy that prevents conflicting writes.
